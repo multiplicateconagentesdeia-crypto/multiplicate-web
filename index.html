@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="es-MX" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiplícate con Agentes de IA</title>
+    <meta
+      name="description"
+      content="Crea tu marca y tu negocio desde cero con un agente de IA: nombre, logo, empresa en México (SAS), correo, página web y redes sociales publicando a diario."
+    />
+    <meta property="og:title" content="Multiplícate con Agentes de IA" />
+    <meta
+      property="og:description"
+      content="Convierte a la IA en tu segundo empleado. Crea tu marca, empresa SAS en México, sitio web y publicación diaria automatizada por $497 MXN."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                navy: '#0B1F4B',
+                cyan: '#06B6D4',
+                violet: '#7C3AED',
+              },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+      body {
+        font-family: 'DM Sans', system-ui, sans-serif;
+        color: #0f172a;
+        background-color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+
+      .font-mono-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .accordion-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .accordion-panel[data-open='true'] {
+        grid-template-rows: 1fr;
+      }
+
+      .accordion-panel > div {
+        overflow: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .accordion-panel,
+        .transition-all,
+        .transition-colors,
+        .transition-transform {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900 selection:bg-[#06B6D4]/20 selection:text-[#0B1F4B]">
+    <!-- Top Bar (3-zone contract) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <!-- Zone 1: Brand Wordmark + Symbol × -->
+        <a
+          href="#inicio"
+          class="inline-flex items-center gap-2.5 text-lg font-display font-bold tracking-tight text-[#0B1F4B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#06B6D4]"
+          aria-label="Multiplícate con Agentes de IA - Inicio"
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="shrink-0"
+          >
+            <rect width="28" height="28" rx="7" fill="#0B1F4B" />
+            <path
+              d="M9 9L19 19"
+              stroke="#06B6D4"
+              stroke-width="2.75"
+              stroke-linecap="round"
+            />
+            <path
+              d="M19 9L9 19"
+              stroke="#7C3AED"
+              stroke-width="2.75"
+              stroke-linecap="round"
+            />
+            <circle cx="14" cy="14" r="1.75" fill="#FFFFFF" />
+          </svg>
+          <span>Multiplícate</span>
+        </a>
+
+        <!-- Zone 2: Primary Navigation -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-slate-600" aria-label="Navegación principal">
+          <a href="#que-incluye" class="hover:text-[#0B1F4B] transition-colors whitespace-nowrap shrink-0">Qué incluye</a>
+          <a href="#como-funciona" class="hover:text-[#0B1F4B] transition-colors whitespace-nowrap shrink-0">Cómo funciona</a>
+          <a href="#precio" class="hover:text-[#0B1F4B] transition-colors whitespace-nowrap shrink-0">Precio</a>
+          <a href="#registro" class="hover:text-[#0B1F4B] transition-colors whitespace-nowrap shrink-0">Registro</a>
+          <a href="#preguntas" class="hover:text-[#0B1F4B] transition-colors whitespace-nowrap shrink-0">Preguntas</a>
+          <a href="/herramienta" class="text-[#0B1F4B] font-semibold hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0">Herramienta</a>
+        </nav>
+
+        <!-- Zone 3: Single Primary Action + Mobile Menu Trigger -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            id="header-auth-cta"
+            href="#acceso"
+            class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 text-sm font-semibold text-white bg-[#0B1F4B] rounded-lg hover:bg-[#7C3AED] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+          >
+            Iniciar sesión
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-[#0B1F4B] hover:bg-slate-50 transition-colors"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Abrir menú de navegación"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav
+        id="mobile-nav"
+        class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2"
+        aria-label="Navegación móvil"
+      >
+        <a href="#que-incluye" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B1F4B]">Qué incluye</a>
+        <a href="#como-funciona" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B1F4B]">Cómo funciona</a>
+        <a href="#precio" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B1F4B]">Precio</a>
+        <a href="#registro" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B1F4B]">Registro</a>
+        <a href="#preguntas" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B1F4B]">Preguntas frecuentes</a>
+        <a href="/herramienta" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-[#0B1F4B] hover:bg-slate-50 hover:text-[#7C3AED]">Herramienta</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="inicio" class="pt-12 pb-16 sm:pt-16 sm:pb-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 mb-4">
+                <span class="text-[#0B1F4B] font-semibold">Multiplícate con Agentes de IA</span>
+                <span aria-hidden="true">·</span>
+                <span>México</span>
+                <span aria-hidden="true">·</span>
+                <span>Pago único $497 MXN</span>
+              </div>
+
+              <h1 class="font-display text-[clamp(2.25rem,4.3vw,3.65rem)] font-extrabold tracking-tight leading-[1.07] text-[#0B1F4B] text-balance">
+                Convierte a la IA en tu segundo empleado
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                Crea tu marca y tu negocio desde cero con un agente de IA: nombre, logo, empresa, correo, página web y redes sociales publicando a diario.
+              </p>
+
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <a
+                  href="https://pay.hotmart.com/Y108739237K"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0B1F4B] rounded-xl hover:bg-[#7C3AED] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                >
+                  Quiero multiplicarme — $497 MXN
+                </a>
+                <a
+                  href="#que-incluye"
+                  class="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 text-sm sm:text-base font-semibold text-[#0B1F4B] bg-white border border-slate-300 rounded-xl hover:border-[#0B1F4B] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                >
+                  Ver qué incluye
+                </a>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-600">
+                <span>5 módulos ejecutables</span>
+                <span aria-hidden="true" class="text-slate-300">/</span>
+                <span>4 fases con aprobación tuya</span>
+                <span aria-hidden="true" class="text-slate-300">/</span>
+                <span>Incluye ruta SAS y CONOCER</span>
+              </div>
+            </div>
+
+            <!-- Hero Visual -->
+            <div class="lg:col-span-6 flex">
+              <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 min-h-[280px] sm:min-h-[360px] lg:min-h-[450px]">
+                <img
+                  src="/src/assets/images/hero_estudio_marca_1796137792670.jpg"
+                  alt="Estudio de trabajo moderno donde un agente de IA estructura la identidad visual, sitio web y operación diaria de un nuevo negocio"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover lg:absolute lg:inset-0"
+                  onerror="this.style.display='none'; document.getElementById('hero-image-fallback').classList.remove('hidden');"
+                />
+                <div
+                  id="hero-image-fallback"
+                  class="hidden w-full h-full min-h-[280px] sm:min-h-[360px] lg:min-h-[450px] p-8 flex flex-col justify-between bg-gradient-to-br from-[#0B1F4B] via-[#132C63] to-[#1D1B4B] text-white"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-display font-bold text-lg tracking-tight">Multiplícate ×</span>
+                    <span class="font-mono-num text-xs text-[#06B6D4]">Sistema Operativo</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 my-auto py-8">
+                    <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+                      <p class="font-mono-num text-xs text-[#06B6D4]">01</p>
+                      <p class="mt-1 font-display font-semibold text-sm">Marca y Logo</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+                      <p class="font-mono-num text-xs text-[#06B6D4]">02</p>
+                      <p class="mt-1 font-display font-semibold text-sm">Empresa SAS</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+                      <p class="font-mono-num text-xs text-[#7C3AED] bg-white/90 inline-block px-1.5 rounded">03</p>
+                      <p class="mt-1 font-display font-semibold text-sm">Web y Correo</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+                      <p class="font-mono-num text-xs text-[#06B6D4]">04</p>
+                      <p class="mt-1 font-display font-semibold text-sm">Redes Diarias</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-300">De idea inicial a negocio operando por fases aprobadas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Qué incluye (5 módulos en tarjetas) -->
+      <section id="que-incluye" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold text-[#06B6D4] tracking-tight">Arquitectura del programa</p>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F4B] text-balance">
+              Qué incluye Multiplícate con Agentes de IA
+            </h2>
+            <p class="mt-3 text-base text-slate-600 leading-relaxed">
+              Cinco módulos diseñados para que tu agente ejecute las piezas clave de tu negocio mientras tú mantienes el control de cada decisión.
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-6 gap-6">
+            <!-- Módulo 1 -->
+            <article class="md:col-span-3 p-7 rounded-2xl bg-slate-50/70 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono-num text-sm font-semibold text-[#06B6D4]">01.</span>
+                  <span class="text-xs font-medium text-slate-500">Identidad de negocio</span>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold text-[#0B1F4B]">
+                  Marca e Identidad Visual
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Tu agente investiga opciones de nombre disponibles, define tu propuesta de valor, selecciona paleta cromática y tipografía, y genera el concepto de logotipo y guía visual listos para usar.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
+                <span>Naming y eslogan</span>
+                <span aria-hidden="true">·</span>
+                <span>Logotipo y paleta</span>
+                <span aria-hidden="true">·</span>
+                <span>Manual básico de marca</span>
+              </div>
+            </article>
+
+            <!-- Módulo 2 -->
+            <article class="md:col-span-3 p-7 rounded-2xl bg-slate-50/70 border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono-num text-sm font-semibold text-[#7C3AED]">02.</span>
+                  <span class="text-xs font-medium text-slate-500">Formalización legal</span>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold text-[#0B1F4B]">
+                  Empresa en México (SAS)
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Ruta clara para constituir tu Sociedad por Acciones Simplificada en el portal de la Secretaría de Economía sin pagar notario: requisitos, denominación social, estatutos, e.firma y alta ante el SAT.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
+                <span>Checklist paso a paso</span>
+                <span aria-hidden="true">·</span>
+                <span>Objeto social</span>
+                <span aria-hidden="true">·</span>
+                <span>Guía SAT y cuenta bancaria</span>
+              </div>
+            </article>
+
+            <!-- Módulo 3 -->
+            <article class="md:col-span-2 p-7 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono-num text-sm font-semibold text-[#06B6D4]">03.</span>
+                  <span class="text-xs font-medium text-slate-500">Presencia activa</span>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold text-[#0B1F4B]">
+                  Ecosistema Digital Total
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Configuración guiada de dominio propio, correo corporativo profesional, página web enfocada en conversión y enlaces de contacto para atender prospectos desde el primer día.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
+                <span>Dominio y correo</span>
+                <span aria-hidden="true">·</span>
+                <span>Landing comercial</span>
+              </div>
+            </article>
+
+            <!-- Módulo 4 -->
+            <article class="md:col-span-2 p-7 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono-num text-sm font-semibold text-[#7C3AED]">04.</span>
+                  <span class="text-xs font-medium text-slate-500">Visibilidad continua</span>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold text-[#0B1F4B]">
+                  Publicación Diaria Automatizada
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Sistema editorial para que tu agente redacte ideas, guiones cortos, textos persuasivos y calendarios diarios en redes sociales manteniendo la voz consistente de tu marca.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
+                <span>Guiones diarios</span>
+                <span aria-hidden="true">·</span>
+                <span>Flujo de publicación</span>
+              </div>
+            </article>
+
+            <!-- Módulo 5 -->
+            <article class="md:col-span-2 p-7 rounded-2xl bg-[#0B1F4B] text-white border border-[#0B1F4B] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono-num text-sm font-semibold text-[#06B6D4]">05.</span>
+                  <span class="text-xs font-medium text-slate-300">Ruta especializada</span>
+                </div>
+                <h3 class="mt-4 font-display text-xl font-bold text-white">
+                  Módulo Especializado CONOCER (Centro de Evaluación / Evaluador Independiente)
+                </h3>
+                <p class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+                  Estructura operativa para profesionistas, capacitadores y centros que desean lanzar o escalar servicios alineados a estándares de competencia CONOCER en México.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/15 text-xs text-slate-300 flex flex-wrap gap-x-3 gap-y-1">
+                <span>Centro de Evaluación</span>
+                <span aria-hidden="true">·</span>
+                <span>Evaluador Independiente</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Cómo funciona (4 pasos) -->
+      <section id="como-funciona" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold text-[#7C3AED] tracking-tight">Flujo de trabajo</p>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F4B] text-balance">
+              Cómo funciona en 4 pasos concretos
+            </h2>
+            <p class="mt-3 text-base text-slate-600 leading-relaxed">
+              Sin curvas técnicas innecesarias. Tú diriges el rumbo del negocio y tu agente ejecuta cada fase bajo tu aprobación.
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col">
+              <span class="font-mono-num text-sm font-semibold text-[#06B6D4]">Paso 01</span>
+              <h3 class="mt-4 font-display text-lg font-bold text-[#0B1F4B]">
+                Das el skill a tu agente de IA
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Cargas las instrucciones estructuradas del programa en tu agente de IA para que trabaje con metodología y orden.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col">
+              <span class="font-mono-num text-sm font-semibold text-[#06B6D4]">Paso 02</span>
+              <h3 class="mt-4 font-display text-lg font-bold text-[#0B1F4B]">
+                Respondes la ficha inicial
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Compartes qué vendes, a quién ayudas, tu presupuesto y si aplicarás la ruta empresarial SAS o CONOCER.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col">
+              <span class="font-mono-num text-sm font-semibold text-[#7C3AED]">Paso 03</span>
+              <h3 class="mt-4 font-display text-lg font-bold text-[#0B1F4B]">
+                Apruebas cada fase
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                El agente produce entregables por etapa —marca, trámite, sitio web y contenidos— y solo avanza cuando das visto bueno.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col">
+              <span class="font-mono-num text-sm font-semibold text-[#7C3AED]">Paso 04</span>
+              <h3 class="mt-4 font-display text-lg font-bold text-[#0B1F4B]">
+                Tu marca queda operando
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Terminas con identidad definida, estructura legal encaminada, correo y web publicados, y redes sociales con ritmo diario.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Precio -->
+      <section id="precio" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-8 sm:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-7">
+                <p class="text-sm font-semibold text-[#06B6D4]">Acceso completo al programa</p>
+                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F4B] text-balance">
+                  Empieza hoy con un solo pago
+                </h2>
+                <p class="mt-3 text-base text-slate-600 leading-relaxed">
+                  Llévate los 5 módulos completos, la ficha inicial y el skill listo para poner a trabajar a tu agente de IA desde hoy.
+                </p>
+
+                <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-[#06B6D4] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Módulos 1 al 4: Marca, SAS en México, Ecosistema Digital y Publicación Diaria.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-[#06B6D4] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Módulo 5 incluido: Especialización CONOCER (Centro de Evaluación / Evaluador Independiente).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-[#06B6D4] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Entrega inmediata y soporte por correo electrónico.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-7 flex flex-col">
+                <span class="text-xs font-semibold text-slate-500">Pago único · Sin renovaciones</span>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span class="font-display font-mono-num text-4xl sm:text-5xl font-extrabold text-[#0B1F4B]">$497</span>
+                  <span class="font-display text-lg font-bold text-slate-600">MXN</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">
+                  Pesos mexicanos · Procesado de forma segura en Hotmart
+                </p>
+
+                <a
+                  href="https://pay.hotmart.com/Y108739237K"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 inline-flex items-center justify-center w-full min-h-[48px] px-5 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0B1F4B] rounded-xl hover:bg-[#7C3AED] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                >
+                  Comprar programa ahora
+                </a>
+
+                <p class="mt-3 text-center text-xs text-slate-500">
+                  ¿Tienes dudas antes de comprar? Regístrate abajo y te escribimos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Registro de Información + Acceso Supabase Auth -->
+      <section id="registro" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Formulario: Regístrate para recibir información -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1F4B]">
+                Regístrate para recibir información
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Cuéntanos qué proyecto quieres lanzar y te enviamos los detalles del programa y orientación inicial.
+              </p>
+
+              <form id="registro-form" class="mt-6 space-y-4" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="reg-nombre" class="block text-sm font-medium text-[#0B1F4B] mb-1.5">
+                      Nombre completo
+                    </label>
+                    <input
+                      id="reg-nombre"
+                      name="nombre"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Ej. Sofía Hernández"
+                      class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="reg-email" class="block text-sm font-medium text-[#0B1F4B] mb-1.5">
+                      Correo electrónico
+                    </label>
+                    <input
+                      id="reg-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="tu@correo.com"
+                      class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="reg-whatsapp" class="block text-sm font-medium text-[#0B1F4B] mb-1.5">
+                    WhatsApp
+                  </label>
+                  <input
+                    id="reg-whatsapp"
+                    name="whatsapp"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    placeholder="Ej. +52 55 1234 5678"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20"
+                  />
+                </div>
+
+                <div>
+                  <label for="reg-negocio" class="block text-sm font-medium text-[#0B1F4B] mb-1.5">
+                    ¿Qué negocio quieres crear?
+                  </label>
+                  <textarea
+                    id="reg-negocio"
+                    name="negocio"
+                    rows="3"
+                    required
+                    placeholder="Ej. Un centro de evaluación CONOCER, una consultoría, tienda en línea o despacho de servicios..."
+                    class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-2 focus:ring-[#06B6D4]/20"
+                  ></textarea>
+                </div>
+
+                <div
+                  id="registro-feedback"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden rounded-xl px-4 py-3 text-sm font-medium"
+                ></div>
+
+                <button
+                  id="registro-submit"
+                  type="submit"
+                  class="inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] px-6 py-3 text-sm font-semibold text-white bg-[#0B1F4B] rounded-xl hover:bg-[#06B6D4] hover:text-[#0B1F4B] transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                >
+                  Enviar registro
+                </button>
+              </form>
+            </div>
+
+            <!-- Panel de Acceso: Inicio de sesión con correo y Google (Supabase Auth) -->
+            <div id="acceso" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="font-display text-2xl font-bold tracking-tight text-[#0B1F4B]">
+                  Acceso de cuenta
+                </h2>
+                <span class="text-xs font-medium text-slate-500">Correo o Google</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Inicia sesión o crea tu cuenta para vincular tu seguimiento dentro de la plataforma.
+              </p>
+
+              <!-- Estado autenticado -->
+              <div id="auth-signed-in" class="hidden mt-6 space-y-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="text-xs font-medium text-[#06B6D4]">Sesión activa</p>
+                  <p id="auth-user-email" class="mt-1 text-sm font-semibold text-[#0B1F4B] break-all"></p>
+                  <p id="auth-user-provider" class="mt-1 text-xs text-slate-500"></p>
+                </div>
+                <button
+                  id="auth-signout-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#0B1F4B] bg-white border border-slate-300 rounded-xl hover:border-[#0B1F4B] hover:bg-slate-50 transition-colors"
+                >
+                  Cerrar sesión
+                </button>
+              </div>
+
+              <!-- Formularios de login / registro -->
+              <div id="auth-signed-out" class="mt-6">
+                <!-- Tabs -->
+                <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl" role="tablist" aria-label="Modo de acceso">
+                  <button
+                    id="tab-login"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    class="min-h-[40px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white text-[#0B1F4B] shadow-sm transition-colors whitespace-nowrap"
+                  >
+                    Iniciar sesión
+                  </button>
+                  <button
+                    id="tab-signup"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="min-h-[40px] px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-[#0B1F4B] transition-colors whitespace-nowrap"
+                  >
+                    Crear cuenta
+                  </button>
+                </div>
+
+                <!-- Botón Google OAuth -->
+                <button
+                  id="google-signin-btn"
+                  type="button"
+                  class="mt-5 inline-flex items-center justify-center gap-2.5 w-full min-h-[46px] px-4 py-2.5 text-sm font-semibold text-[#0B1F4B] bg-white border border-slate-300 rounded-xl hover:border-[#0B1F4B] hover:bg-slate-50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+                  </svg>
+                  <span>Continuar con Google</span>
+                </button>
+
+                <div class="my-5 flex items-center gap-3">
+                  <div class="h-px flex-1 bg-slate-200"></div>
+                  <span class="text-xs text-slate-400">o con tu correo</span>
+                  <div class="h-px flex-1 bg-slate-200"></div>
+                </div>
+
+                <form id="auth-email-form" class="space-y-3.5" novalidate>
+                  <div>
+                    <label for="auth-email" class="block text-sm font-medium text-[#0B1F4B] mb-1.5">
+                      Correo electrónico
+                    </label>
+                    <input
+                      id="auth-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="tu@correo.com"
+                      class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="auth-password" class="block text-sm font-medium text-[#0B1F4B] mb-1.5">
+                      Contraseña
+                    </label>
+                    <input
+                      id="auth-password"
+                      name="password"
+                      type="password"
+                      required
+                      minlength="6"
+                      autocomplete="current-password"
+                      placeholder="Mínimo 6 caracteres"
+                      class="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
+                    />
+                  </div>
+
+                  <div
+                    id="auth-feedback"
+                    role="status"
+                    aria-live="polite"
+                    class="hidden rounded-xl px-4 py-3 text-sm font-medium"
+                  ></div>
+
+                  <button
+                    id="auth-submit-btn"
+                    type="submit"
+                    class="inline-flex items-center justify-center w-full min-h-[46px] px-5 py-3 text-sm font-semibold text-white bg-[#7C3AED] rounded-xl hover:bg-[#0B1F4B] transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                  >
+                    Iniciar sesión con correo
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Preguntas frecuentes (Acordeón) -->
+      <section id="preguntas" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold text-[#06B6D4]">Dudas frecuentes</p>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F4B] text-balance">
+              Preguntas frecuentes
+            </h2>
+          </div>
+
+          <div class="mt-10 divide-y divide-slate-200 border-y border-slate-200" id="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger w-full min-h-[56px] py-5 flex items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                aria-expanded="true"
+              >
+                <span class="font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
+                  ¿Necesito saber programar para aprovechar el programa?
+                </span>
+                <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200 rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div class="accordion-panel" data-open="true">
+                <div>
+                  <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    No. Todo el flujo está pensado para personas emprendedoras, consultores y profesionistas sin conocimientos técnicos. Le entregas el skill a tu agente de IA, respondes la ficha inicial y revisas cada entrega en lenguaje claro.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger w-full min-h-[56px] py-5 flex items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                aria-expanded="false"
+              >
+                <span class="font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
+                  ¿El módulo de Empresa en México (SAS) tiene costo notarial?
+                </span>
+                <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div class="accordion-panel" data-open="false">
+                <div>
+                  <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    No. La Sociedad por Acciones Simplificada (SAS) en México se constituye de forma gratuita en línea a través del portal oficial de la Secretaría de Economía utilizando tu e.firma vigente. El programa te guía en cada requisito y decisión.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger w-full min-h-[56px] py-5 flex items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                aria-expanded="false"
+              >
+                <span class="font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
+                  ¿A quién va dirigido el Módulo Especializado CONOCER?
+                </span>
+                <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div class="accordion-panel" data-open="false">
+                <div>
+                  <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Está diseñado para quienes buscan operar como Centro de Evaluación o Evaluador Independiente bajo estándares de competencia del CONOCER en México, ayudando a estructurar su marca, oferta educativa, sitio web y difusión diaria.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger w-full min-h-[56px] py-5 flex items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                aria-expanded="false"
+              >
+                <span class="font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
+                  ¿El pago de $497 MXN es único?
+                </span>
+                <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div class="accordion-panel" data-open="false">
+                <div>
+                  <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Sí. Pagas una sola vez $497 MXN mediante Hotmart y obtienes acceso a los 5 módulos del programa. Cualquier herramienta externa que elijas usar después (como tu dominio propio o proveedor de correo) corre por tu cuenta según tus necesidades.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger w-full min-h-[56px] py-5 flex items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                aria-expanded="false"
+              >
+                <span class="font-display text-base sm:text-lg font-bold text-[#0B1F4B]">
+                  ¿Cómo recibo acceso y soporte después de pagar?
+                </span>
+                <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div class="accordion-panel" data-open="false">
+                <div>
+                  <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Al completar tu compra en Hotmart recibirás las instrucciones de acceso en tu correo electrónico. Si necesitas soporte directo, puedes escribirnos a multiplicateconagentesdeia@gmail.com.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0B1F4B] text-white py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-10 border-b border-white/15">
+          <div class="max-w-md">
+            <a href="#inicio" class="inline-flex items-center gap-2.5 text-lg font-display font-bold tracking-tight text-white">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="28" height="28" rx="7" fill="#FFFFFF" fill-opacity="0.12" />
+                <path d="M9 9L19 19" stroke="#06B6D4" stroke-width="2.75" stroke-linecap="round" />
+                <path d="M19 9L9 19" stroke="#A78BFA" stroke-width="2.75" stroke-linecap="round" />
+                <circle cx="14" cy="14" r="1.75" fill="#FFFFFF" />
+              </svg>
+              <span>Multiplícate con Agentes de IA</span>
+            </a>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Tus datos se usan solo para entregarte el programa, avisarte de la compra y darte soporte. Los pagos son procesados por Hotmart.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-2 gap-8 text-sm">
+            <div class="space-y-2.5">
+              <p class="font-display font-semibold text-white">Programa</p>
+              <ul class="space-y-2 text-slate-300">
+                <li><a href="#que-incluye" class="hover:text-[#06B6D4] transition-colors">Qué incluye</a></li>
+                <li><a href="#como-funciona" class="hover:text-[#06B6D4] transition-colors">Cómo funciona</a></li>
+                <li><a href="#precio" class="hover:text-[#06B6D4] transition-colors">Precio</a></li>
+                <li><a href="#preguntas" class="hover:text-[#06B6D4] transition-colors">Preguntas frecuentes</a></li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="font-display font-semibold text-white">Contacto</p>
+              <ul class="space-y-2 text-slate-300">
+                <li>
+                  <a
+                    href="mailto:multiplicateconagentesdeia@gmail.com"
+                    class="hover:text-[#06B6D4] transition-colors break-all"
+                  >
+                    multiplicateconagentesdeia@gmail.com
+                  </a>
+                </li>
+                <li><a href="#registro" class="hover:text-[#06B6D4] transition-colors">Registro de interés</a></li>
+                <li><a href="#acceso" class="hover:text-[#06B6D4] transition-colors">Acceso de cuenta</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+          <p>© 2026 Multiplícate con Agentes de IA. Todos los derechos reservados.</p>
+          <p>México · Pago procesado por Hotmart</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Vite env bridge (si se ejecuta con Vite / AI Studio) -->
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Lógica principal en HTML único (Menú, Acordeón, Supabase DB y Supabase Auth) -->
+    <script>
+      (function () {
+        // 1. Navegación móvil
+        const mobileBtn = document.getElementById('mobile-menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileBtn && mobileNav) {
+          mobileBtn.addEventListener('click', function () {
+            const isOpen = !mobileNav.classList.contains('hidden');
+            mobileNav.classList.toggle('hidden', isOpen);
+            mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+          });
+
+          mobileNav.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileNav.classList.add('hidden');
+              mobileBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // 2. Acordeón de Preguntas Frecuentes
+        const triggers = document.querySelectorAll('.faq-trigger');
+        triggers.forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            const item = trigger.closest('.faq-item');
+            if (!item) return;
+            const panel = item.querySelector('.accordion-panel');
+            const icon = trigger.querySelector('.faq-icon');
+            const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+            triggers.forEach(function (other) {
+              const otherItem = other.closest('.faq-item');
+              const otherPanel = otherItem ? otherItem.querySelector('.accordion-panel') : null;
+              const otherIcon = other.querySelector('.faq-icon');
+              other.setAttribute('aria-expanded', 'false');
+              if (otherPanel) otherPanel.setAttribute('data-open', 'false');
+              if (otherIcon) otherIcon.classList.remove('rotate-180');
+            });
+
+            if (!isOpen) {
+              trigger.setAttribute('aria-expanded', 'true');
+              if (panel) panel.setAttribute('data-open', 'true');
+              if (icon) icon.classList.add('rotate-180');
+            }
+          });
+        });
+
+        // 3. Resolución segura de credenciales Supabase (VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY)
+        function cleanEnvPlaceholder(value) {
+          if (!value || typeof value !== 'string') return '';
+          const trimmed = value.trim();
+          if (!trimmed || (trimmed.startsWith('%VITE_') && trimmed.endsWith('%'))) {
+            return '';
+          }
+          return trimmed;
+        }
+
+        function getSupabaseCredentials() {
+          const fromBridge = window.__SUPABASE_ENV__ || {};
+          const htmlUrl = cleanEnvPlaceholder('%VITE_SUPABASE_URL%');
+          const htmlKey = cleanEnvPlaceholder('%VITE_SUPABASE_ANON_KEY%');
+          const url = cleanEnvPlaceholder(fromBridge.url) || htmlUrl;
+          const anonKey = cleanEnvPlaceholder(fromBridge.anonKey) || htmlKey;
+          return { url: url, anonKey: anonKey };
+        }
+
+        let supabaseClient = null;
+        let authListenersBound = false;
+
+        function ensureSupabaseClient() {
+          if (supabaseClient) return supabaseClient;
+          if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+            return null;
+          }
+          const creds = getSupabaseCredentials();
+          if (!creds.url || !creds.anonKey) {
+            return null;
+          }
+          try {
+            supabaseClient = window.supabase.createClient(creds.url, creds.anonKey);
+            return supabaseClient;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        // Helpers visuales sin exponer claves ni detalles técnicos
+        function showFeedback(element, type, message) {
+          if (!element) return;
+          element.classList.remove(
+            'hidden',
+            'bg-emerald-50',
+            'text-emerald-800',
+            'border',
+            'border-emerald-200',
+            'bg-rose-50',
+            'text-rose-800',
+            'border-rose-200',
+            'bg-slate-100',
+            'text-slate-700',
+            'border-slate-200'
+          );
+          if (type === 'success') {
+            element.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+          } else if (type === 'error') {
+            element.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
+          } else {
+            element.classList.add('bg-slate-100', 'text-slate-700', 'border', 'border-slate-200');
+          }
+          element.textContent = message;
+        }
+
+        function hideFeedback(element) {
+          if (!element) return;
+          element.classList.add('hidden');
+          element.textContent = '';
+        }
+
+        function isValidEmail(email) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // 4. Formulario de Registro -> Tabla Supabase "registros"
+        const regForm = document.getElementById('registro-form');
+        const regFeedback = document.getElementById('registro-feedback');
+        const regSubmitBtn = document.getElementById('registro-submit');
+
+        if (regForm) {
+          regForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            hideFeedback(regFeedback);
+
+            const nombre = (document.getElementById('reg-nombre').value || '').trim();
+            const email = (document.getElementById('reg-email').value || '').trim();
+            const whatsapp = (document.getElementById('reg-whatsapp').value || '').trim();
+            const negocio = (document.getElementById('reg-negocio').value || '').trim();
+
+            if (!nombre || nombre.length < 2) {
+              showFeedback(regFeedback, 'error', 'Por favor escribe tu nombre completo.');
+              return;
+            }
+            if (!isValidEmail(email)) {
+              showFeedback(regFeedback, 'error', 'Ingresa un correo electrónico válido.');
+              return;
+            }
+            const digitsOnly = whatsapp.replace(/\D/g, '');
+            if (digitsOnly.length < 10) {
+              showFeedback(regFeedback, 'error', 'Ingresa un número de WhatsApp válido (mínimo 10 dígitos).');
+              return;
+            }
+            if (!negocio || negocio.length < 5) {
+              showFeedback(regFeedback, 'error', 'Cuéntanos brevemente qué negocio quieres crear.');
+              return;
+            }
+
+            const client = ensureSupabaseClient();
+            if (!client) {
+              showFeedback(
+                regFeedback,
+                'error',
+                'El registro no está disponible en este momento. Por favor intenta más tarde o escríbenos a multiplicateconagentesdeia@gmail.com.'
+              );
+              return;
+            }
+
+            regSubmitBtn.disabled = true;
+            regSubmitBtn.textContent = 'Enviando...';
+
+            try {
+              const { error } = await client.from('registros').insert([
+                {
+                  nombre: nombre,
+                  email: email,
+                  whatsapp: whatsapp,
+                  negocio: negocio,
+                  created_at: new Date().toISOString(),
+                },
+              ]);
+
+              if (error) {
+                showFeedback(
+                  regFeedback,
+                  'error',
+                  'No pudimos guardar tu registro en este momento. Verifica tus datos o intenta nuevamente.'
+                );
+              } else {
+                regForm.reset();
+                showFeedback(
+                  regFeedback,
+                  'success',
+                  'Registro recibido correctamente. Muy pronto te contactaremos con la información del programa.'
+                );
+              }
+            } catch (_err) {
+              showFeedback(
+                regFeedback,
+                'error',
+                'Ocurrió un problema de conexión al enviar tu registro. Intenta nuevamente en unos segundos.'
+              );
+            } finally {
+              regSubmitBtn.disabled = false;
+              regSubmitBtn.textContent = 'Enviar registro';
+            }
+          });
+        }
+
+        // 5. Supabase Auth (Correo + Google)
+        let authMode = 'login';
+        const tabLogin = document.getElementById('tab-login');
+        const tabSignup = document.getElementById('tab-signup');
+        const authSubmitBtn = document.getElementById('auth-submit-btn');
+        const authEmailForm = document.getElementById('auth-email-form');
+        const authFeedback = document.getElementById('auth-feedback');
+        const googleSigninBtn = document.getElementById('google-signin-btn');
+        const authSignedInBox = document.getElementById('auth-signed-in');
+        const authSignedOutBox = document.getElementById('auth-signed-out');
+        const authUserEmail = document.getElementById('auth-user-email');
+        const authUserProvider = document.getElementById('auth-user-provider');
+        const authSignoutBtn = document.getElementById('auth-signout-btn');
+        const headerAuthCta = document.getElementById('header-auth-cta');
+
+        function setAuthMode(mode) {
+          authMode = mode;
+          hideFeedback(authFeedback);
+          if (mode === 'login') {
+            tabLogin.setAttribute('aria-selected', 'true');
+            tabLogin.classList.add('bg-white', 'text-[#0B1F4B]', 'shadow-sm');
+            tabLogin.classList.remove('text-slate-600');
+            tabSignup.setAttribute('aria-selected', 'false');
+            tabSignup.classList.remove('bg-white', 'text-[#0B1F4B]', 'shadow-sm');
+            tabSignup.classList.add('text-slate-600');
+            authSubmitBtn.textContent = 'Iniciar sesión con correo';
+          } else {
+            tabSignup.setAttribute('aria-selected', 'true');
+            tabSignup.classList.add('bg-white', 'text-[#0B1F4B]', 'shadow-sm');
+            tabSignup.classList.remove('text-slate-600');
+            tabLogin.setAttribute('aria-selected', 'false');
+            tabLogin.classList.remove('bg-white', 'text-[#0B1F4B]', 'shadow-sm');
+            tabLogin.classList.add('text-slate-600');
+            authSubmitBtn.textContent = 'Crear cuenta con correo';
+          }
+        }
+
+        if (tabLogin && tabSignup) {
+          tabLogin.addEventListener('click', function () {
+            setAuthMode('login');
+          });
+          tabSignup.addEventListener('click', function () {
+            setAuthMode('signup');
+          });
+        }
+
+        function renderAuthSession(session) {
+          if (session && session.user) {
+            authSignedInBox.classList.remove('hidden');
+            authSignedOutBox.classList.add('hidden');
+            authUserEmail.textContent = session.user.email || 'Cuenta conectada';
+            const provider =
+              (session.user.app_metadata && session.user.app_metadata.provider) || 'email';
+            authUserProvider.textContent =
+              provider === 'google' ? 'Acceso mediante Google' : 'Acceso mediante correo electrónico';
+            if (headerAuthCta) {
+              headerAuthCta.textContent = 'Mi cuenta';
+            }
+          } else {
+            authSignedInBox.classList.add('hidden');
+            authSignedOutBox.classList.remove('hidden');
+            authUserEmail.textContent = '';
+            authUserProvider.textContent = '';
+            if (headerAuthCta) {
+              headerAuthCta.textContent = 'Iniciar sesión';
+            }
+          }
+        }
+
+        async function syncAuthState() {
+          const client = ensureSupabaseClient();
+          if (!client) return;
+
+          if (!authListenersBound) {
+            authListenersBound = true;
+            client.auth.onAuthStateChange(function (_event, session) {
+              renderAuthSession(session);
+            });
+          }
+
+          try {
+            const { data } = await client.auth.getSession();
+            renderAuthSession(data ? data.session : null);
+          } catch (_err) {
+            renderAuthSession(null);
+          }
+        }
+
+        window.__initMultiplicateSupabase = function () {
+          syncAuthState();
+        };
+
+        if (authEmailForm) {
+          authEmailForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            hideFeedback(authFeedback);
+
+            const email = (document.getElementById('auth-email').value || '').trim();
+            const password = document.getElementById('auth-password').value || '';
+
+            if (!isValidEmail(email)) {
+              showFeedback(authFeedback, 'error', 'Ingresa un correo electrónico válido.');
+              return;
+            }
+            if (password.length < 6) {
+              showFeedback(authFeedback, 'error', 'La contraseña debe tener al menos 6 caracteres.');
+              return;
+            }
+
+            const client = ensureSupabaseClient();
+            if (!client) {
+              showFeedback(
+                authFeedback,
+                'error',
+                'El inicio de sesión no está disponible en este momento. Intenta más tarde.'
+              );
+              return;
+            }
+
+            authSubmitBtn.disabled = true;
+            authSubmitBtn.textContent = authMode === 'login' ? 'Ingresando...' : 'Creando cuenta...';
+
+            try {
+              if (authMode === 'login') {
+                const { data, error } = await client.auth.signInWithPassword({
+                  email: email,
+                  password: password,
+                });
+                if (error) {
+                  showFeedback(
+                    authFeedback,
+                    'error',
+                    'Correo o contraseña incorrectos. Verifica tus datos e intenta de nuevo.'
+                  );
+                } else {
+                  renderAuthSession(data ? data.session : null);
+                }
+              } else {
+                const { data, error } = await client.auth.signUp({
+                  email: email,
+                  password: password,
+                });
+                if (error) {
+                  showFeedback(
+                    authFeedback,
+                    'error',
+                    'No fue posible crear la cuenta. Verifica tu correo o intenta más tarde.'
+                  );
+                } else if (data && data.session) {
+                  renderAuthSession(data.session);
+                } else {
+                  showFeedback(
+                    authFeedback,
+                    'success',
+                    'Cuenta creada. Revisa tu bandeja de correo para confirmar tu acceso.'
+                  );
+                }
+              }
+            } catch (_err) {
+              showFeedback(
+                authFeedback,
+                'error',
+                'Ocurrió un problema de conexión. Intenta nuevamente.'
+              );
+            } finally {
+              authSubmitBtn.disabled = false;
+              authSubmitBtn.textContent =
+                authMode === 'login' ? 'Iniciar sesión con correo' : 'Crear cuenta con correo';
+            }
+          });
+        }
+
+        if (googleSigninBtn) {
+          googleSigninBtn.addEventListener('click', async function () {
+            hideFeedback(authFeedback);
+            const client = ensureSupabaseClient();
+            if (!client) {
+              showFeedback(
+                authFeedback,
+                'error',
+                'El acceso con Google no está disponible en este momento. Intenta más tarde.'
+              );
+              return;
+            }
+
+            googleSigninBtn.disabled = true;
+            try {
+              const { error } = await client.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                  redirectTo: window.location.origin,
+                },
+              });
+              if (error) {
+                showFeedback(
+                  authFeedback,
+                  'error',
+                  'No se pudo iniciar la autenticación con Google. Intenta de nuevo.'
+                );
+              }
+            } catch (_err) {
+              showFeedback(
+                authFeedback,
+                'error',
+                'No se pudo conectar con Google. Intenta nuevamente.'
+              );
+            } finally {
+              googleSigninBtn.disabled = false;
+            }
+          });
+        }
+
+        if (authSignoutBtn) {
+          authSignoutBtn.addEventListener('click', async function () {
+            const client = ensureSupabaseClient();
+            if (!client) return;
+            await client.auth.signOut();
+            renderAuthSession(null);
+          });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          syncAuthState();
+        });
+      })();
+    </script>
+  </body>
+</html>

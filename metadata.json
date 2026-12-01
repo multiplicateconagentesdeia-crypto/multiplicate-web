@@ -1,0 +1,6 @@
+{
+  "name": "Multiplícate con Agentes de IA",
+  "description": "Crea tu marca y tu negocio desde cero con un agente de IA: nombre, logo, empresa en México (SAS), correo, página web y redes sociales publicando a diario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
